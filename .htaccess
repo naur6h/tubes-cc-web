@@ -1,0 +1,6 @@
+# Blokir akses publik ke file sensitif jika repo di-clone langsung ke /var/www/html
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|schema\.sql|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 404 /\.git
