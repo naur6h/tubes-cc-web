@@ -4,7 +4,7 @@ Aplikasi web PHP Native untuk Tugas Besar Komputasi Awan. Aplikasinya berjalan d
 
 ## Anggota kelompok
 
-SI-48-01, Telkom University.
+Kelas SI-48-01
 
 | Nama | NIM | Peran |
 | :--- | :--- | :--- |
