@@ -1,47 +1,48 @@
-# Tugas Besar BBK3CAB3 – Komputasi Awan
+# Tugas Besar Komputasi Awan (BBK3CAB3)
 
-Aplikasi web dinamis berbasis PHP Native untuk implementasi arsitektur Multi-Instance Webserver, Integrated Database Server, dan Application Load Balancer pada Amazon Web Services (AWS EC2).
+Aplikasi web PHP Native untuk Tugas Besar Komputasi Awan. Aplikasinya berjalan di dua webserver, memakai satu database MySQL bersama, dan diakses lewat Application Load Balancer di AWS EC2.
 
-## Anggota Kelompok (SI-48-01 – Telkom University)
+## Anggota kelompok
+
+SI-48-01, Telkom University.
 
 | Nama | NIM | Peran |
 | :--- | :--- | :--- |
 | Sitti Naurah Bauw | 102022430071 | Web Application, Deployment, Testing & Dokumentasi |
 | Mia Stacia Adelia Effendi | 102022400134 | Cloud Infrastructure, Database Server & Load Balancer |
 
-## Ringkasan Arsitektur
+## Ringkasan arsitektur
 
-Seluruh infrastruktur dijalankan pada region **Asia Pacific (Jakarta / `ap-southeast-3`)** menggunakan tipe instance `t3.micro` dan sistem operasi **Ubuntu Server 24.04 LTS**:
+Semua resource ada di region Asia Pacific (Jakarta, `ap-southeast-3`), memakai instance `t3.micro` dengan Ubuntu Server 24.04 LTS.
 
-- **Load Balancer (`lb-tubes`):** Application Load Balancer (HTTP Port 80) dengan Target Group (`tg-tubes`) dan health check ke `/health.php`.
-- **Webserver (`web-server-1` & `web-server-2`):** Apache2 + PHP + PDO MySQL pada dua Availability Zone berbeda (`ap-southeast-3a` dan `ap-southeast-3b`), menampilkan indikator instance `1` dan `2`.
-- **Database Server (`db-server-1`):** MySQL Server (`db_tubes_awan`) yang diakses oleh kedua webserver melalui Private IPv4 pada port `3306`.
-- **Autentikasi:** Menggunakan stateless signed cookie (HMAC-SHA256) dengan `SESSION_SECRET` yang identik pada kedua webserver agar sesi login tetap bertahan saat traffic berpindah antar-instance.
+- Load balancer (`lb-tubes`): Application Load Balancer di HTTP port 80, dengan Target Group `tg-tubes` dan health check ke `/health.php`.
+- Webserver (`web-server-1` dan `web-server-2`): Apache2, PHP, dan PDO MySQL, masing-masing di Availability Zone yang berbeda (`ap-southeast-3a` dan `ap-southeast-3b`). Dashboard menampilkan angka instance, `1` atau `2`.
+- Database server (`db-server-1`): MySQL Server dengan database `db_tubes_awan`. Kedua webserver terhubung lewat Private IPv4 di port `3306`.
+- Autentikasi: stateless signed cookie (HMAC-SHA256). `SESSION_SECRET` sama di kedua webserver, jadi sesi login tidak hilang saat request pindah instance.
 
-## Struktur File
+## Struktur file
 
-- `index.php` / `login.php` – Halaman login (validasi `password_verify()` ke tabel `users`).
-- `dashboard.php` – Menu utama menampilkan indikator `INSTANCE_ID` dan data tabel `team_members`.
-- `logout.php` – Menghapus cookie autentikasi dan kembali ke halaman login.
-- `health.php` – Endpoint health check untuk ALB (`HTTP 200 OK`; mendukung `?db=1` untuk cek koneksi DB).
-- `config.php` & `auth.php` – Loader `.env`, koneksi PDO MySQL, dan validasi signed cookie.
-- `schema.sql` – Skrip pembuatan database, tabel, dan seed data.
-- `.env.example` – Template variabel lingkungan (file `.env` asli diabaikan oleh `.gitignore`).
+- `index.php` / `login.php`: halaman login. Password dicek dengan `password_verify()` terhadap tabel `users`.
+- `dashboard.php`: menu utama, menampilkan `INSTANCE_ID` dan data tabel `team_members`.
+- `logout.php`: menghapus cookie autentikasi dan mengembalikan pengguna ke halaman login.
+- `health.php`: endpoint health check untuk ALB, membalas `HTTP 200 OK`. Dengan `?db=1`, endpoint ini juga mengecek koneksi database.
+- `config.php` dan `auth.php`: membaca `.env`, membuka koneksi PDO MySQL, dan memvalidasi signed cookie.
+- `schema.sql`: membuat database, tabel, dan seed data.
+- `.env.example`: template variabel lingkungan. File `.env` asli tidak ikut ter-commit karena ada di `.gitignore`.
 
-## Akun Uji Login
+## Akun uji login
 
-Password untuk seluruh akun uji pada `schema.sql` adalah `Awan2026!`:
-- `admin`
-- `nara`
-- `mia`
+Semua akun uji di `schema.sql` memakai password `Awan2026!`: `admin`, `nara`, dan `mia`.
 
-## Deployment pada AWS EC2
+## Deployment di AWS EC2
 
-1. Jalankan `schema.sql` pada `db-server-1` dan buat user aplikasi `app_user` untuk database `db_tubes_awan`.
-2. Clone repository ke `/var/www/html` pada `web-server-1` dan `web-server-2`:
+1. Jalankan `schema.sql` di `db-server-1`, lalu buat user aplikasi `app_user` untuk database `db_tubes_awan`.
+2. Clone repository ke `/var/www/html` di `web-server-1` dan `web-server-2`:
+
    ```bash
    sudo rm -rf /var/www/html/*
    sudo git clone <URL_REPO_GITHUB> /var/www/html
    cd /var/www/html
    sudo cp .env.example .env
    sudo nano .env
+   ```
