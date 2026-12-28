@@ -1,6 +1,6 @@
-# Tugas Besar Komputasi Awan (BBK3CAB3)
+# Tugas Besar Cloud Computing (BBK3CAB3)
 
-Aplikasi web PHP Native untuk Tugas Besar Komputasi Awan. Aplikasinya berjalan di dua webserver, memakai satu database MySQL bersama, dan diakses lewat Application Load Balancer di AWS EC2.
+Aplikasi web PHP Native untuk Tugas Besar Cloud Computing. Aplikasinya berjalan di dua webserver, memakai satu database MySQL bersama, dan diakses lewat Application Load Balancer di AWS EC2.
 
 ## Anggota kelompok
 
