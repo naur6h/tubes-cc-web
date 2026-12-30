@@ -13,10 +13,10 @@ Kelas SI-48-01
 
 ## Ringkasan arsitektur
 
-Semua resource ada di region Asia Pacific (Jakarta, `ap-southeast-3`), memakai instance `t3.micro` dengan Ubuntu Server 24.04 LTS.
+Semua resource ada di region Asia Pacific (Sydney, `ap-southeast-2`), memakai instance `t3.micro` dengan Ubuntu Server 24.04 LTS.
 
 - Load balancer (`lb-tubes`): Application Load Balancer di HTTP port 80, dengan Target Group `tg-tubes` dan health check ke `/health.php`.
-- Webserver (`web-server-1` dan `web-server-2`): Apache2, PHP, dan PDO MySQL, masing-masing di Availability Zone yang berbeda (`ap-southeast-3a` dan `ap-southeast-3b`). Dashboard menampilkan angka instance, `1` atau `2`.
+- Webserver (`web-server-1` dan `web-server-2`): Apache2, PHP, dan PDO MySQL, masing-masing di Availability Zone yang berbeda (`ap-southeast-2a` dan `ap-southeast-2b`). Dashboard menampilkan angka instance, `1` atau `2`.
 - Database server (`db-server-1`): MySQL Server dengan database `db_tubes_awan`. Kedua webserver terhubung lewat Private IPv4 di port `3306`.
 - Autentikasi: stateless signed cookie (HMAC-SHA256). `SESSION_SECRET` sama di kedua webserver, jadi sesi login tidak hilang saat request pindah instance.
 
@@ -41,7 +41,7 @@ Semua akun uji di `schema.sql` memakai password `Awan2026!`: `admin`, `nara`, da
 
    ```bash
    sudo rm -rf /var/www/html/*
-   sudo git clone <URL_REPO_GITHUB> /var/www/html
+   sudo git clone https://github.com/naur6h/tubes-cc-web.git /var/www/html
    cd /var/www/html
    sudo cp .env.example .env
    sudo nano .env
